@@ -34,8 +34,8 @@ function AdminDashboard() {
       setQuestion(''); setAnswer(''); setEditId(null);
       const res = await axios.get('http://localhost:5000/api/admin/faqs', { headers: { Authorization: `Bearer ${token}` } });
       setFaqs(res.data);
-    } catch {
-      setMsg('Error saving FAQ.');
+    } catch (err) {
+      setMsg(err.response?.data?.message || 'Error saving FAQ.');
     }
   };
 
@@ -51,8 +51,8 @@ function AdminDashboard() {
       await axios.delete(`http://localhost:5000/api/admin/faqs/${id}`, { headers: { Authorization: `Bearer ${token}` } });
       setMsg('FAQ deleted.');
       setFaqs(faqs.filter(f => f._id !== id));
-    } catch {
-      setMsg('Error deleting FAQ.');
+    } catch (err) {
+      setMsg(err.response?.data?.message || 'Error deleting FAQ.');
     }
   };
 
